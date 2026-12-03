@@ -1,195 +1,158 @@
 import { Button } from "@/components/ui/button";
-import { ArrowDown, Github, Linkedin, Mail, Terminal, Code2, Download } from "lucide-react";
-import heroBg from "@/assets/hero-bg.jpg";
+import HeroBackdrop from "@/components/HeroBackdrop";
+import { ArrowDown, Download, Github, Linkedin, Mail } from "lucide-react";
+
+const marqueeItems = [
+  "AI & Automation Engineering",
+  "Agentic Workflows",
+  "RAG Knowledge Systems",
+  "CRM & API Integrations",
+  "Conversational Bots",
+  "Computer Vision",
+];
 
 const Hero = () => {
+
   const scrollToProjects = () => {
-    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const openGitHub = () => {
-    window.open('https://github.com/Harisk-han', '_blank');
-  };
-
-  const openLinkedIn = () => {
-    window.open('https://www.linkedin.com/in/hariskhan164', '_blank');
+    document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
   };
 
   const scrollToContact = () => {
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#0a0a0f]">
-      {/* Animated background grid */}
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:4rem_4rem]" />
-        <div className="absolute inset-0 bg-gradient-to-br from-sky-500/5 via-transparent to-violet-500/5" />
-      </div>
+    <section className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-transparent pt-24">
+      {/* Layered 2D Organic & Architectural Hero Background */}
+      <HeroBackdrop />
 
-      {/* Background Image - no costly mix-blend */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-[0.12]"
-        style={{ backgroundImage: `url(${heroBg})` }}
-      />
-
-      {/* Gradient overlays */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0f]/50 via-transparent to-[#0a0a0f]/90" />
-      <div className="absolute inset-0 bg-gradient-to-r from-sky-500/10 via-transparent to-violet-500/10" />
-
-      {/* Animated orbs — GPU-promoted to avoid layout repaints during scroll */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" style={{ willChange: 'transform', transform: 'translateZ(0)' }}>
-        <div className="absolute -top-40 -right-20 h-[500px] w-[500px] rounded-full bg-sky-500/10 blur-[60px] animate-pulse" />
-        <div className="absolute -bottom-40 -left-20 h-[500px] w-[500px] rounded-full bg-violet-500/10 blur-[60px] animate-pulse animation-delay-1000" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[300px] w-[300px] rounded-full bg-cyan-500/5 blur-[50px] animate-pulse animation-delay-2000" />
-      </div>
-
-      {/* Floating particles effect */}
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute top-1/4 left-1/4 w-1 h-1 bg-sky-400/50 rounded-full animate-pulse" />
-        <div className="absolute top-1/3 right-1/3 w-1.5 h-1.5 bg-violet-400/50 rounded-full animate-pulse animation-delay-500" />
-        <div className="absolute bottom-1/3 left-1/2 w-1 h-1 bg-cyan-400/50 rounded-full animate-pulse animation-delay-1000" />
-        <div className="absolute top-1/2 right-1/4 w-1.5 h-1.5 bg-sky-400/50 rounded-full animate-pulse animation-delay-1500" />
-      </div>
-
-      {/* Content */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-8 pt-20 pb-16">
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-12 xl:gap-16 items-center">
-          {/* Left Column - Text Content */}
+      {/* Main Content */}
+      <div className="relative z-10 flex-1 flex items-center w-full max-w-6xl mx-auto px-6 py-12 lg:py-16">
+        <div className="w-full max-w-2xl">
           <div className="flex flex-col items-start">
-            {/* Terminal-style status bar */}
-            <div className="animate-fade-in mb-8 inline-flex items-center gap-3 rounded-xl border border-white/10 bg-gray-900/80 backdrop-blur-sm p-1 pr-4">
-              <div className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-gray-800">
-                <Terminal className="h-4 w-4 text-sky-400" />
-                <span className="text-xs font-mono text-gray-400">terminal</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse shadow-lg shadow-green-400/50" />
-                <span className="text-xs font-medium text-green-400 tracking-wide uppercase">Available for opportunities</span>
-              </div>
-            </div>
+            <p className="animate-fade-in mb-5 text-sm font-medium text-[#6c754d] tracking-wide">
+              Rawalpindi · Available for AI &amp; Automation roles
+            </p>
 
-            {/* Main Heading with gradient border */}
-            <div className="animate-fade-in relative" style={{ animationDelay: '0.1s' }}>
-              <div className="absolute -left-6 top-0 bottom-0 w-1 bg-gradient-to-b from-sky-400 via-cyan-400 to-violet-400 rounded-full" />
-              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white tracking-tight leading-[1.1] mb-4">
-                Haris{" "}
-                <span className="bg-gradient-to-r from-sky-400 via-cyan-400 to-sky-400 bg-clip-text text-transparent">
-                  Khan
-                </span>
-              </h1>
-            </div>
+            <h1 className="animate-fade-in font-display text-5xl sm:text-6xl lg:text-[4rem] font-bold text-[#2a261e] tracking-tight leading-[1.06] mb-4 [text-wrap:balance]">
+              Haris Nasir{" "}
+              <span className="text-[#9e6c3c]">Khan</span>
+            </h1>
 
-            {/* Role Title */}
-            <div className="animate-fade-in flex flex-wrap items-center gap-2 sm:gap-3" style={{ animationDelay: '0.2s' }}>
-              <Code2 className="h-6 w-6 text-sky-400" />
-              <h2 className="text-xl sm:text-2xl lg:text-3xl text-gray-300 font-light tracking-tight">
-                AI & Automation Engineer
-              </h2>
-              <span className="text-gray-600 text-2xl">·</span>
-              <span className="text-xl sm:text-2xl lg:text-3xl font-semibold bg-gradient-to-r from-sky-400 to-cyan-400 bg-clip-text text-transparent">
-                AI Specialist
+            <p
+              className="animate-fade-in text-lg sm:text-xl lg:text-2xl text-[#4d4739] font-normal tracking-tight"
+              style={{ animationDelay: "100ms" }}
+            >
+              AI &amp; Automation Engineer{" "}
+              <span className="mx-1.5 text-[#b3a588]" aria-hidden="true">
+                ·
               </span>
+              <span className="text-[#8d5b2d] font-semibold">AI Specialist</span>
+            </p>
+
+            {/* Summary Card */}
+            <div
+              className="animate-fade-in max-w-xl mt-7 rounded-2xl border border-[#ccd5ae] bg-[#faedcd]/95 backdrop-blur-sm p-6 shadow-sm"
+              style={{ animationDelay: "180ms" }}
+            >
+              <p className="text-base sm:text-[1.05rem] text-[#4d4739] leading-relaxed">
+                Designing and deploying production AI solutions powered by{" "}
+                <span className="text-[#2a261e] font-semibold">agentic systems</span>,{" "}
+                <span className="text-[#5e6840] font-semibold">RAG pipelines</span>,{" "}
+                <span className="text-[#8d5b2d] font-semibold">CRM &amp; workflow automation</span>, and{" "}
+                <span className="text-[#2a261e] font-semibold">computer vision</span>.
+              </p>
             </div>
 
-            {/* Description */}
-            <div className="animate-fade-in max-w-2xl mt-8" style={{ animationDelay: '0.3s' }}>
-              <div className="relative rounded-2xl border border-white/10 bg-gray-900/50 backdrop-blur-sm p-6">
-                <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-sky-500/5 to-violet-500/5" />
-                <p className="relative text-base sm:text-lg text-gray-400 leading-relaxed">
-                  Designing and deploying intelligent automation systems powered by{" "}
-                  <span className="text-sky-300 font-medium">AI agents</span>,{" "}
-                  <span className="text-violet-300 font-medium">RAG pipelines</span>, and{" "}
-                  <span className="text-cyan-300 font-medium">conversational workflows</span>.
-                </p>
-              </div>
-            </div>
-
-            {/* Buttons Section - Combined in one row */}
-            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mt-8 animate-fade-in" style={{ animationDelay: '0.4s' }}>
-              {/* Get in Touch */}
+            {/* Action Buttons */}
+            <div
+              className="flex flex-wrap items-center gap-3 mt-8 animate-fade-in"
+              style={{ animationDelay: "260ms" }}
+            >
               <Button
                 onClick={scrollToContact}
                 size="lg"
-                className="h-12 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-500 text-white hover:from-sky-600 hover:to-cyan-600 font-semibold px-3.5 sm:px-5 transition-all duration-300 shadow-lg shadow-sky-500/25 hover:shadow-sky-500/40 border-0"
+                className="h-11 rounded-xl bg-[#d4a373] text-[#221d15] hover:bg-[#c6915f] font-semibold px-5 transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0 shadow-sm"
               >
                 <Mail className="w-4 h-4 mr-2" />
                 Get in Touch
               </Button>
 
-              {/* Download CV */}
               <Button
                 asChild
                 variant="outline"
                 size="lg"
-                className="h-12 rounded-xl bg-transparent border-white/10 text-gray-300 hover:text-white hover:bg-white/5 hover:border-white/20 font-medium px-3.5 sm:px-5 transition-all duration-300 backdrop-blur-sm"
+                className="h-11 rounded-xl border-[#ccd5ae] bg-[#e9edc9]/90 text-[#2a261e] hover:bg-[#ccd5ae] hover:text-[#2a261e] font-medium px-5 transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0"
               >
-                <a href="/cv/Curriculum%20v.pdf" download="Haris_Khan_CV.pdf">
-                  <Download className="w-4 h-4 mr-2" />
+                <a
+                  href="/assets/aistudio/CV_Haris_Khan_Updated_e861367f.pdf"
+                  download="Haris_Nasir_Khan_CV.pdf"
+                >
+                  <Download className="w-4 h-4 mr-2 text-[#8d5b2d]" />
                   Download CV
                 </a>
               </Button>
 
-              {/* GitHub */}
               <Button
-                onClick={openGitHub}
+                asChild
                 variant="ghost"
                 size="lg"
-                className="h-12 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all duration-300 px-2.5 sm:px-3.5"
+                className="h-11 rounded-xl text-[#4d4739] hover:text-[#2a261e] hover:bg-[#e9edc9] transition-colors px-3.5 whitespace-nowrap shrink-0"
               >
-                <Github className="w-4 h-4 mr-2" />
-                GitHub
+                <a
+                  href="https://github.com/Harisk-han"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Github className="w-4 h-4 mr-2" />
+                  GitHub
+                </a>
               </Button>
 
-              {/* LinkedIn */}
               <Button
-                onClick={openLinkedIn}
+                asChild
                 variant="ghost"
                 size="lg"
-                className="h-12 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all duration-300 px-2.5 sm:px-3.5"
+                className="h-11 rounded-xl text-[#4d4739] hover:text-[#2a261e] hover:bg-[#e9edc9] transition-colors px-3.5 whitespace-nowrap shrink-0"
               >
-                <Linkedin className="w-4 h-4 mr-2" />
-                LinkedIn
+                <a
+                  href="https://www.linkedin.com/in/hariskhan164"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Linkedin className="w-4 h-4 mr-2" />
+                  LinkedIn
+                </a>
               </Button>
             </div>
 
-            {/* Scroll Indicator */}
-            <div className="animate-fade-in mt-12" style={{ animationDelay: '0.5s' }}>
+            {/* Scroll Cue */}
+            <div className="animate-fade-in mt-10" style={{ animationDelay: "340ms" }}>
               <button
                 onClick={scrollToProjects}
-                className="group flex items-center gap-3 text-gray-500 hover:text-sky-400 transition-all duration-300"
+                className="group inline-flex items-center gap-2.5 text-sm font-medium text-[#706856] hover:text-[#8d5b2d] transition-colors duration-200"
               >
-                <span className="text-sm font-medium tracking-wide">View my work</span>
-                <div className="relative">
-                  <div className="absolute inset-0 rounded-full bg-sky-500/20 blur-sm group-hover:bg-sky-500/30 transition-all duration-300" />
-                  <ArrowDown className="relative w-4 h-4 animate-bounce" />
-                </div>
+                <span>View selected work</span>
+                <ArrowDown className="w-4 h-4 transition-transform duration-200 group-hover:translate-y-1" />
               </button>
-            </div>
-          </div>
-
-          {/* Right Column - Profile Image (No border) */}
-          <div className="relative flex justify-center items-center animate-fade-in mt-12 xl:mt-0" style={{ animationDelay: '0.4s' }}>
-            <div className="relative w-full max-w-[320px] aspect-[3/4] group">
-              {/* Subtle ambient glow behind the photo - removed any border styling */}
-              <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-tr from-sky-500/15 to-violet-500/15 blur-3xl group-hover:from-sky-500/25 group-hover:to-violet-500/25 transition-all duration-700" />
-
-              {/* Photo with clean edges zoomed to crop out baked-in margins */}
-              <div className="relative h-full w-full overflow-hidden rounded-[2rem]">
-                <img
-                  src="/profile.jpg"
-                  alt="Haris Khan - AI & Automation Engineer"
-                  className="relative h-full w-full object-cover scale-[1.28] transition-transform duration-700 group-hover:scale-[1.33] shadow-2xl shadow-black/30"
-                />
-              </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom fade gradient */}
-      <div className="pointer-events-none absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-[#0a0a0f] to-transparent" />
-
+      {/* Subtle 2D Marquee Section Divider */}
+      <div className="relative z-10 border-y border-[#ccd5ae] bg-[#e9edc9]/75 py-3 overflow-hidden">
+        <div className="flex w-max animate-marquee items-center gap-8 text-xs font-medium tracking-wide text-[#4d4739] whitespace-nowrap">
+          {[...marqueeItems, ...marqueeItems].map((item, idx) => (
+            <span key={`${item}-${idx}`} className="inline-flex items-center gap-8">
+              <span>{item}</span>
+              <span aria-hidden="true" className="text-[#9e6c3c]">
+                ·
+              </span>
+            </span>
+          ))}
+        </div>
+      </div>
     </section>
   );
 };
