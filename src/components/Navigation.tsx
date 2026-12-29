@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 
 type BotpressWindow = Window & {
@@ -23,6 +24,14 @@ const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (location.pathname === "/projects" || location.pathname.startsWith("/projects/")) {
+      setActiveSection("projects");
+    }
+  }, [location.pathname]);
 
   useEffect(() => {
     let rafId: number | null = null;
@@ -32,6 +41,8 @@ const Navigation = () => {
       rafId = requestAnimationFrame(() => {
         rafId = null;
         setIsScrolled(window.scrollY > 40);
+
+        if (location.pathname !== "/") return;
 
         const sections = ["hero", "projects", "about", "experience", "contact"];
         const scrollPosition = window.scrollY + 120;
@@ -57,9 +68,14 @@ const Navigation = () => {
       window.removeEventListener("scroll", handleScroll);
       if (rafId !== null) cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [location.pathname]);
 
   const scrollToSection = (sectionId: string) => {
+    if (location.pathname !== "/") {
+      navigate(sectionId === "hero" ? "/" : `/#${sectionId}`);
+      setIsMobileMenuOpen(false);
+      return;
+    }
     document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
     setIsMobileMenuOpen(false);
   };

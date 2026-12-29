@@ -1,4 +1,5 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
 import AmbientCanvas2D from "@/components/AmbientCanvas2D";
@@ -18,6 +19,17 @@ const SectionSkeleton = () => (
 );
 
 const Index = () => {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (!location.hash) return;
+    const id = location.hash.replace("#", "");
+    const timer = window.setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, [location.hash]);
+
   return (
     <main className="relative min-h-screen bg-[#fefae0] text-[#2a261e]">
       <ScrollProgress2D />
